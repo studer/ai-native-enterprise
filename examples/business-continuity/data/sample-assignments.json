@@ -1,0 +1,10 @@
+{
+  "campaign_id": "BCP-PILOT-2026",
+  "campaign_name": "Four-unit business continuity pilot",
+  "assignments": [
+    {"assignment_id":"BCP-2026-001","unit":"Customer Operations","application":"CaseFlow","sme":"Alex Morgan","status":"assigned"},
+    {"assignment_id":"BCP-2026-002","unit":"Finance Operations","application":"LedgerCore","sme":"Jamie Chen","status":"assigned"},
+    {"assignment_id":"BCP-2026-003","unit":"People Services","application":"PeopleHub","sme":"Sam Rivera","status":"assigned"},
+    {"assignment_id":"BCP-2026-004","unit":"Digital Sales","application":"OrderBridge","sme":"Taylor Singh","status":"assigned"}
+  ]
+}

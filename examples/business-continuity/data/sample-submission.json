@@ -1,0 +1,33 @@
+{
+  "assignment_id": "BCP-2026-002",
+  "questionnaire_version": "0.1.0",
+  "answers": {
+    "GOV-001": "Finance Operations",
+    "GOV-002": "LedgerCore",
+    "GOV-003": "Jordan Blake",
+    "GOV-004": "Jamie Chen",
+    "CRT-001": "critical",
+    "CRT-002": "Payment processing and daily financial reconciliation stop. Delays beyond one business day create material operational and customer impact.",
+    "REC-001": "PT2H",
+    "REC-002": "PT1H",
+    "REC-003": true,
+    "REC-004": "Priority payments can be entered through an emergency manual procedure.",
+    "REC-005": "PT8H",
+    "DEP-001": ["Corporate identity","Integration gateway","Primary database"],
+    "DEP-002": ["Customer Portal","Daily reconciliation service"],
+    "DEP-003": true,
+    "DEP-004": ["Example Managed Cloud"],
+    "DEP-005": false,
+    "PEO-001": ["Finance duty manager","Application operator","Database administrator"],
+    "PEO-002": true,
+    "PEO-003": "Secondary application operator is trained quarterly.",
+    "LOC-001": false,
+    "DAT-001": ["LedgerCore database","Encryption key service","Configuration repository"],
+    "DAT-002": true,
+    "TST-001": "2026-03-14",
+    "TST-002": "Application failover succeeded in four hours. Supplier escalation time remains unresolved."
+  },
+  "submitted_by": "Jamie Chen",
+  "submitted_at": "2026-08-18T09:00:00Z",
+  "evidence": []
+}

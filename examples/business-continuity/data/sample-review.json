@@ -1,0 +1,9 @@
+{
+  "assignment_id": "BCP-2026-002",
+  "status": "material_findings",
+  "summary": "The plan is substantially complete but the two-hour RTO is not currently supported by supplier recovery commitments.",
+  "findings": [
+    {"id":"F-001","category":"dependency","severity":"high","title":"Supplier recovery commitment does not support required RTO","rationale":"The required RTO is two hours while the submission states that the critical external supplier commitment is not compatible with that target.","related_questions":["REC-001","DEP-003","DEP-004","DEP-005"],"requires_response":true,"suggested_question":"How will the two-hour RTO be achieved if the critical supplier cannot recover within that period?"},
+    {"id":"F-002","category":"testing","severity":"medium","title":"Latest test did not meet the stated RTO","rationale":"The most recent failover took four hours while the required RTO is two hours.","related_questions":["REC-001","TST-001","TST-002"],"requires_response":true,"suggested_question":"What remediation is planned to reduce recovery from four hours to the stated two-hour target?"}
+  ]
+}

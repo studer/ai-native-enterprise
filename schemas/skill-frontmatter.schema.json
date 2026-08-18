@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/skill-frontmatter.schema.json",
+  "title": "AI-Native Enterprise SKILL.md front matter",
+  "type": "object",
+  "required": ["id","version","owner","risk","side_effects","human_approval"],
+  "properties": {
+    "id": {"type":"string","pattern":"^[a-z0-9]+(?:[.-][a-z0-9]+)*\\.[a-z0-9]+(?:[.-][a-z0-9]+)*$"},
+    "version": {"type":"string","pattern":"^\\d+\\.\\d+\\.\\d+$"},
+    "owner": {"type":"string","minLength":1},
+    "risk": {"enum":["low","medium","high","critical"]},
+    "inputs": {"type":"object","properties":{"schema":{"type":"string"}},"additionalProperties":true},
+    "outputs": {"type":"object","properties":{"schema":{"type":"string"}},"additionalProperties":true},
+    "side_effects": {"enum":["none","requested","direct"]},
+    "human_approval": {"type":"boolean"},
+    "allowed_tools": {"type":"array","items":{"type":"string"}},
+    "tags": {"type":"array","items":{"type":"string"}}
+  },
+  "additionalProperties": true
+}

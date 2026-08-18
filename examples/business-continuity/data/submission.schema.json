@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/business-continuity/submission.schema.json",
+  "title": "BCP submission",
+  "type": "object",
+  "required": ["assignment_id","questionnaire_version","answers","submitted_by","submitted_at"],
+  "properties": {
+    "assignment_id": {"type": "string"},
+    "questionnaire_version": {"type": "string"},
+    "answers": {"type":"object","additionalProperties":{"type":["string","number","integer","boolean","array","null"]}},
+    "submitted_by": {"type":"string"},
+    "submitted_at": {"type":"string","format":"date-time"},
+    "evidence": {"type":"array","items":{"type":"object","required":["question_id","uri"],"properties":{"question_id":{"type":"string"},"uri":{"type":"string"},"description":{"type":"string"}}}}
+  },
+  "additionalProperties": false
+}

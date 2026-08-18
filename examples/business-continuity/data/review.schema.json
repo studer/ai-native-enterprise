@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/business-continuity/review.schema.json",
+  "title": "BCP AI review result",
+  "type": "object",
+  "required": ["assignment_id","status","findings","summary"],
+  "properties": {
+    "assignment_id": {"type": "string"},
+    "status": {"enum": ["pass","clarification_required","material_findings"]},
+    "summary": {"type": "string"},
+    "findings": {"type":"array","items":{"type":"object","required":["id","category","severity","title","rationale","related_questions","requires_response"],"properties":{"id":{"type":"string"},"category":{"type":"string"},"severity":{"enum":["low","medium","high","critical"]},"title":{"type":"string"},"rationale":{"type":"string"},"related_questions":{"type":"array","items":{"type":"string"}},"requires_response":{"type":"boolean"},"suggested_question":{"type":["string","null"]}},"additionalProperties":false}}
+  },
+  "additionalProperties": false
+}

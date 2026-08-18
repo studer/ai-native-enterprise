@@ -1,0 +1,9 @@
+# Replace @studer with additional domain owners as the project grows.
+* @studer
+
+# Keep governance-critical files explicitly owned.
+/.github/ @studer
+/docs/principles.md @studer
+/docs/decisions/ @studer
+/schemas/ @studer
+/examples/business-continuity/skills/ @studer
