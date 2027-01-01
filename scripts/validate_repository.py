@@ -10,7 +10,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = Path(__file__).resolve().parents[1]
 FORBIDDEN_STRINGS = ["price" + "waterhouse", "p" + "wc"]
-REQUIRED_SKILL_SECTIONS = ["# ", "## Purpose"]
+REQUIRED_SKILL_SECTIONS = [r"^# [^\s].*$", r"^## Purpose[ \t]*$"]
 errors = 0
 
 def fail(message: str) -> None:
@@ -31,7 +31,15 @@ def parse_skill(path: Path):
     if len(parts) != 2:
         fail(f"{path.relative_to(ROOT)}: invalid YAML front matter delimiter")
         return None, text
-    return yaml.safe_load(parts[0][4:]) or {}, parts[1]
+    try:
+        front = yaml.safe_load(parts[0][4:])
+    except yaml.YAMLError as exc:
+        fail(f"{path.relative_to(ROOT)}: invalid YAML front matter ({exc.problem})")
+        return None, parts[1]
+    if not isinstance(front, dict):
+        fail(f"{path.relative_to(ROOT)}: expected a mapping in YAML front matter")
+        return None, parts[1]
+    return front, parts[1]
 
 def validate_skill_files():
     validator = Draft202012Validator(load_json(ROOT / "schemas/skill-frontmatter.schema.json"))
@@ -40,20 +48,23 @@ def validate_skill_files():
         front, body = parse_skill(path)
         if front is None:
             continue
-        for err in sorted(validator.iter_errors(front), key=lambda e: list(e.path)):
+        problems = sorted(validator.iter_errors(front), key=lambda e: list(e.path))
+        for err in problems:
             fail(f"{path.relative_to(ROOT)} front matter: {err.message}")
+        if problems:
+            continue
         skill_id = front.get("id")
         if skill_id:
             if skill_id in seen:
                 fail(f"duplicate skill id {skill_id}: {seen[skill_id]} and {path.relative_to(ROOT)}")
             seen[skill_id] = path.relative_to(ROOT)
         for section in REQUIRED_SKILL_SECTIONS:
-            if section not in body:
+            if not re.search(section, body, re.MULTILINE):
                 fail(f"{path.relative_to(ROOT)}: missing required section marker {section!r}")
         for contract in ("inputs", "outputs"):
             cfg = front.get(contract) or {}
             schema_ref = cfg.get("schema")
-            if schema_ref and not (path.parent / schema_ref).resolve().exists():
+            if schema_ref and not (path.parent / schema_ref).resolve().is_file():
                 fail(f"{path.relative_to(ROOT)}: missing {contract} schema {schema_ref}")
 
 def validate_example_json():
